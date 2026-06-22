@@ -1,0 +1,20 @@
+Welcome to Pollster, {{ user.username }}!
+=========================================
+
+Your account has been created successfully.
+
+To activate your account and start voting, please complete your payment:
+
+  {{ checkout_url }}
+
+Once your payment is confirmed, you'll be able to:
+  - Browse active polls
+  - Cast your vote on questions
+  - See real-time results
+
+If you have any questions, feel free to reach out to our support team.
+
+Happy voting!
+— The Pollster Team
+---
+This is an automated email. Please do not reply directly.

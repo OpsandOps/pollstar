@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Poll Created</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #0f0f23; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+    <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #0f0f23; padding: 40px 20px;">
+        <tr>
+            <td align="center">
+                <table width="600" cellpadding="0" cellspacing="0" style="background-color: #1a1a3e; border-radius: 16px; overflow: hidden;">
+                    <!-- Header -->
+                    <tr>
+                        <td style="background: linear-gradient(135deg, #f59e0b, #ef4444); padding: 32px; text-align: center;">
+                            <h1 style="color: #ffffff; margin: 0; font-size: 22px; font-weight: 700;">New Poll Created</h1>
+                            <p style="color: rgba(255,255,255,0.85); margin: 8px 0 0; font-size: 14px;">A new question has been added to Pollster</p>
+                        </td>
+                    </tr>
+
+                    <!-- Poll Details -->
+                    <tr>
+                        <td style="padding: 32px;">
+                            <table width="100%" cellpadding="0" cellspacing="0" style="background-color: rgba(255,255,255,0.04); border-radius: 12px; border: 1px solid rgba(255,255,255,0.08);">
+                                <tr>
+                                    <td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.08);">
+                                        <table width="100%" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td style="color: #94a3b8; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; width: 100px;">Question</td>
+                                                <td style="color: #f1f5f9; font-size: 15px; font-weight: 600;">{{ question.question_text }}</td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.08);">
+                                        <table width="100%" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td style="color: #94a3b8; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; width: 100px;">Published</td>
+                                                <td style="color: #f1f5f9; font-size: 14px;">{{ question.pub_date|date:"F j, Y \a\t g:i A" }}</td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 16px 20px;">
+                                        <table width="100%" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td style="color: #94a3b8; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; width: 100px;">Published Recently</td>
+                                                <td style="font-size: 14px;">
+                                                    {% if question.was_published_recently %}
+                                                        <span style="color: #34d399;">Yes</span>
+                                                    {% else %}
+                                                        <span style="color: #fbbf24;">No</span>
+                                                    {% endif %}
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                        <td style="padding: 24px 32px; background-color: rgba(0,0,0,0.2); text-align: center;">
+                            <p style="color: #64748b; margin: 0; font-size: 12px;">
+                                Pollster Admin Notifications
+                            </p>
+                            <p style="color: #475569; margin: 8px 0 0; font-size: 11px;">
+                                This is an automated notification for site administrators.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

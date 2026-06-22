@@ -1,0 +1,20 @@
+Payment Confirmed!
+==================
+
+Hi {{ payment.user.username }},
+
+Your payment has been processed successfully. Here's your receipt:
+
+  Transaction ID:  {{ payment.transaction_id }}
+  Plan:            {{ payment.get_plan_display }}
+  Amount Paid:     ${{ payment.amount }}
+  Payment Method:  Card ending in {{ payment.card_last4 }}
+  Date:            {{ payment.created_at|date:"F j, Y" }}
+
+Your account is now active. You can start voting on polls right away!
+
+Visit: {{ site_url }}
+
+Thank you for joining Pollster!
+---
+This is an automated receipt. Please do not reply to this email.

@@ -1,0 +1,37 @@
+{% extends "polls/base.html" %}
+
+{% block title %}Pollster - Home{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Active Polls</h1>
+    <p>CAST YOUR VOTES </p>
+</div>
+
+{% if latest_question_list %}
+    <div class="poll-list">
+    {% for question in latest_question_list %}
+        <a href="{% url 'polls:detail' question.id %}" class="poll-card">
+            <div class="glass-card">
+                <div class="poll-icon">🗳️</div>
+                <div class="poll-info">
+                    <h3>{{ question.question_text }}</h3>
+                    <div class="poll-meta">
+                        <span>{{ question.choice_set.count }} choice{{ question.choice_set.count|pluralize }}</span>
+                        <span>·</span>
+                        <span>{{ question.pub_date|timesince }} ago</span>
+                    </div>
+                </div>
+                <span class="poll-arrow">→</span>
+            </div>
+        </a>
+    {% endfor %}
+    </div>
+{% else %}
+    <div class="glass-card empty-state">
+        <div class="empty-icon">📭</div>
+        <h2>No polls are available.</h2>
+        <p>Check back later for new questions to vote on!</p>
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "polls/base.html" %}
+
+{% block title %}Results: {{ question.question_text }} - Pollster{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Results</h1>
+    <p>See how everyone voted</p>
+</div>
+
+<div class="glass-card results-card">
+    <h2 class="question-text">{{ question.question_text }}</h2>
+    {% with total=0 %}
+    {% for choice in question.choice_set.all %}
+        {% if forloop.first %}
+            <p class="total-votes">
+                <span class="vote-count" data-count="{{ question.choice_set.count }}">{{ question.choice_set.count }}</span> option{{ question.choice_set.count|pluralize }}
+            </p>
+        {% endif %}
+    {% endfor %}
+    {% endwith %}
+
+    <div class="result-list">
+        {% for choice in question.choice_set.all %}
+            {% widthratio choice.votes question.choice_set.all.0.votes 100 as pct %}
+            <div class="result-item {% if forloop.first %}winner{% endif %}">
+                <div class="result-header">
+                    <span class="result-choice">
+                        {% if forloop.first %}🏆 {% endif %}{{ choice.choice_text }}
+                    </span>
+                    <span class="result-votes">
+                        <span class="vote-count" data-count="{{ choice.votes }}">{{ choice.votes }}</span>
+                        vote{{ choice.votes|pluralize }}
+                    </span>
+                </div>
+                <div class="result-bar-track">
+                    <div class="result-bar-fill" data-width="0"></div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <a href="{% url 'polls:detail' question.id %}" class="vote-again-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+        </svg>
+        Vote Again
+    </a>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Calculate percentages and animate bars
+    const items = document.querySelectorAll('.result-item');
+    const votes = [];
+
+    items.forEach(item => {
+        const countEl = item.querySelector('.vote-count');
+        votes.push(parseInt(countEl.dataset.count, 10));
+    });
+
+    const totalVotes = votes.reduce((a, b) => a + b, 0) || 1;
+
+    items.forEach((item, i) => {
+        const bar = item.querySelector('.result-bar-fill');
+        const pct = Math.round((votes[i] / totalVotes) * 100);
+        setTimeout(() => {
+            bar.style.width = pct + '%';
+        }, 200 + i * 150);
+    });
+
+    // Determine winner (highest votes)
+    const maxVotes = Math.max(...votes);
+    items.forEach((item, i) => {
+        item.classList.remove('winner');
+        if (votes[i] === maxVotes && votes[i] > 0) {
+            item.classList.add('winner');
+            const choiceEl = item.querySelector('.result-choice');
+            if (!choiceEl.textContent.includes('🏆')) {
+                choiceEl.innerHTML = '🏆 ' + choiceEl.innerHTML;
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

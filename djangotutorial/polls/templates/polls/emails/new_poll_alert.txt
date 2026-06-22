@@ -1,0 +1,14 @@
+New Poll Created: {{ question.question_text }}
+==============================================
+
+A new poll has been added to Pollster.
+
+  Question:  {{ question.question_text }}
+  Published: {{ question.pub_date|date:"F j, Y \a\t g:i A" }}
+  Recent:    {{ question.was_published_recently|yesno:"Yes,No" }}
+
+Review it in the admin panel or head to the site to see it live.
+
+— Pollster Admin Notifications
+---
+This is an automated notification for site administrators.

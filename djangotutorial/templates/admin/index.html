@@ -1,0 +1,95 @@
+{% extends 'admin/base.html' %}
+{% load i18n %}
+
+{% block title %}
+  {% if subtitle %}{{ subtitle }} |{% endif %}
+  {{ title }} | {{ site_title|default:_('Django site admin') }}
+{% endblock %}
+
+{% block branding %}
+  {% include "unfold/helpers/site_branding.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="mb-8">
+  <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">
+    {% trans "Dashboard" %}
+  </h1>
+  <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+    {% trans "Overview of your Pollster application" %}
+  </p>
+</div>
+
+<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 mb-8">
+  <div class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
+    <div class="flex items-center justify-between mb-4">
+      <div class="text-sm font-medium text-gray-500 dark:text-gray-400">
+        {% trans "Questions" %}
+      </div>
+      <span class="material-symbols-outlined text-blue-500">poll</span>
+    </div>
+    <div class="text-3xl font-bold text-gray-900 dark:text-gray-100">
+      {{ total_questions|default:0 }}
+    </div>
+  </div>
+
+  <div class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
+    <div class="flex items-center justify-between mb-4">
+      <div class="text-sm font-medium text-gray-500 dark:text-gray-400">
+        {% trans "Orders" %}
+      </div>
+      <span class="material-symbols-outlined text-purple-500">shopping_cart</span>
+    </div>
+    <div class="text-3xl font-bold text-gray-900 dark:text-gray-100">
+      {{ total_orders|default:0 }}
+    </div>
+  </div>
+
+  <div class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
+    <div class="flex items-center justify-between mb-4">
+      <div class="text-sm font-medium text-gray-500 dark:text-gray-400">
+        {% trans "Payments" %}
+      </div>
+      <span class="material-symbols-outlined text-green-500">credit_card</span>
+    </div>
+    <div class="text-3xl font-bold text-gray-900 dark:text-gray-100">
+      {{ total_payments|default:0 }}
+    </div>
+  </div>
+
+  <div class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
+    <div class="flex items-center justify-between mb-4">
+      <div class="text-sm font-medium text-gray-500 dark:text-gray-400">
+        {% trans "Active Users" %}
+      </div>
+      <span class="material-symbols-outlined text-orange-500">people</span>
+    </div>
+    <div class="text-3xl font-bold text-gray-900 dark:text-gray-100">
+      {{ active_users|default:0 }}
+    </div>
+  </div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
+  <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
+    {% trans "Quick Links" %}
+  </h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <a href="{% url 'admin:polls_question_changelist' %}"
+       class="flex items-center gap-3 p-4 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+      <span class="material-symbols-outlined text-blue-500">poll</span>
+      <span class="text-sm font-medium text-gray-700 dark:text-gray-300">{% trans "Manage Questions" %}</span>
+    </a>
+    <a href="{% url 'admin:payments_payment_changelist' %}"
+       class="flex items-center gap-3 p-4 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+      <span class="material-symbols-outlined text-green-500">credit_card</span>
+      <span class="text-sm font-medium text-gray-700 dark:text-gray-300">{% trans "View Payments" %}</span>
+    </a>
+    <a href="{% url 'admin:auth_user_changelist' %}"
+       class="flex items-center gap-3 p-4 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+      <span class="material-symbols-outlined text-orange-500">people</span>
+      <span class="text-sm font-medium text-gray-700 dark:text-gray-300">{% trans "Manage Users" %}</span>
+    </a>
+  </div>
+</div>
+{% endblock %}

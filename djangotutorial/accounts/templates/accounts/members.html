@@ -1,0 +1,35 @@
+{% extends "polls/base.html" %}
+
+{% block title %}Members - Pollster{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Members</h1>
+    <p>{{ members.count }} registered member{{ members.count|pluralize }}</p>
+</div>
+
+<div class="members-grid">
+    {% for member in members %}
+        <div class="glass-card member-card">
+            <div class="member-avatar">
+                {{ member.username|first|upper }}
+            </div>
+            <div class="member-info">
+                <h3 class="member-name">{{ member.username }}</h3>
+                <p class="member-meta">
+                    <span>Joined {{ member.date_joined|timesince }} ago</span>
+                    {% if member.is_staff %}
+                        <span class="member-badge">Staff</span>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    {% empty %}
+        <div class="glass-card empty-state">
+            <div class="empty-icon">👤</div>
+            <h2>No members yet</h2>
+            <p>Be the first to <a href="{% url 'accounts:register' %}" class="auth-link">register</a>!</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

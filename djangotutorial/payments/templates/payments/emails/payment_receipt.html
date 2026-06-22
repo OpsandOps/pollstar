@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Receipt</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #0f0f23; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+    <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #0f0f23; padding: 40px 20px;">
+        <tr>
+            <td align="center">
+                <table width="600" cellpadding="0" cellspacing="0" style="background-color: #1a1a3e; border-radius: 16px; overflow: hidden;">
+                    <!-- Header -->
+                    <tr>
+                        <td style="background: linear-gradient(135deg, #6366f1, #8b5cf6); padding: 32px; text-align: center;">
+                            <h1 style="color: #ffffff; margin: 0; font-size: 24px; font-weight: 700;">Payment Confirmed</h1>
+                            <p style="color: rgba(255,255,255,0.8); margin: 8px 0 0; font-size: 14px;">Your account is now active!</p>
+                        </td>
+                    </tr>
+
+                    <!-- Greeting -->
+                    <tr>
+                        <td style="padding: 32px 32px 16px;">
+                            <p style="color: #f1f5f9; margin: 0; font-size: 16px;">
+                                Hi <strong>{{ payment.user.username }}</strong>,
+                            </p>
+                            <p style="color: #94a3b8; margin: 12px 0 0; font-size: 14px; line-height: 1.6;">
+                                Your payment has been processed successfully. Here's your receipt:
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- Receipt Details -->
+                    <tr>
+                        <td style="padding: 0 32px 32px;">
+                            <table width="100%" cellpadding="0" cellspacing="0" style="background-color: rgba(255,255,255,0.05); border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
+                                <tr>
+                                    <td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.08);">
+                                        <table width="100%" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td style="color: #94a3b8; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Transaction ID</td>
+                                                <td align="right" style="color: #f1f5f9; font-size: 14px; font-family: monospace;">{{ payment.transaction_id }}</td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.08);">
+                                        <table width="100%" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td style="color: #94a3b8; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Plan</td>
+                                                <td align="right" style="color: #f1f5f9; font-size: 14px; font-weight: 600;">{{ payment.get_plan_display }}</td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.08);">
+                                        <table width="100%" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td style="color: #94a3b8; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Amount Paid</td>
+                                                <td align="right" style="color: #34d399; font-size: 18px; font-weight: 700;">${{ payment.amount }}</td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.08);">
+                                        <table width="100%" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td style="color: #94a3b8; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Payment Method</td>
+                                                <td align="right" style="color: #f1f5f9; font-size: 14px;">Card ending in {{ payment.card_last4 }}</td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 16px 20px;">
+                                        <table width="100%" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td style="color: #94a3b8; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Date</td>
+                                                <td align="right" style="color: #f1f5f9; font-size: 14px;">{{ payment.created_at|date:"F j, Y" }}</td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- CTA Button -->
+                    <tr>
+                        <td style="padding: 0 32px 32px; text-align: center;">
+                            <a href="{{ site_url }}" style="display: inline-block; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 10px; font-size: 15px; font-weight: 600;">
+                                Start Voting on Polls
+                            </a>
+                        </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                        <td style="padding: 24px 32px; background-color: rgba(0,0,0,0.2); text-align: center;">
+                            <p style="color: #64748b; margin: 0; font-size: 12px;">
+                                Thank you for joining Pollster!
+                            </p>
+                            <p style="color: #475569; margin: 8px 0 0; font-size: 11px;">
+                                This is an automated receipt. Please do not reply to this email.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
