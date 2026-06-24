@@ -4,6 +4,9 @@ from django.contrib.auth.models import User
 
 
 class RegisterForm(UserCreationForm):
+    # UserCreationForm provides 'username', 'password1', and 'password2' by default.
+    # We extend it here to add the 'email' field, which is not included in the default
+    # form but is often required for user identification and password recovery.
     email = forms.EmailField(
         required=True,
         widget=forms.EmailInput(attrs={

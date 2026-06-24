@@ -35,9 +35,11 @@ ALLOWED_HOSTS = []
 
 INSTALLED_APPS = [
     'unfold',
+    'unfold.contrib.import_export',
     'unfold.contrib.filters',
     'unfold.contrib.forms',
     'unfold.contrib.inlines',
+    'import_export',
     'payments.apps.PaymentsConfig',
     'accounts.apps.AccountsConfig',
     'polls.apps.PollsConfig',
@@ -162,10 +164,10 @@ EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 # EMAIL_HOST_PASSWORD = 'your-app-password'  # App password (not regular password)
 # DEFAULT_FROM_EMAIL = 'Tennis Club <your-email@gmail.com>'
 
-#using aiosmtpd as email host locally
-EMAIL_HOST = 'localhost'
-EMAIL_PORT = 8025
-
+#====using aiosmtpd as email host locally====
+# EMAIL_HOST = 'localhost'
+# EMAIL_PORT = 8025
+# ============================================
 # Default email settings
 DEFAULT_FROM_EMAIL = 'polling <noreply@polls.com>'
 ADMINS = [('Admin', 'polling@polls.com')]
@@ -176,17 +178,24 @@ EMAIL_TIMEOUT = 30
 
 
 # ==================
+# IMPORT/EXPORT CONFIG
+# ==================
+IMPORT_EXPORT_USE_TRANSACTIONS = True
+IMPORT_EXPORT_SKIP_ADMIN_CONFIRM = False
+
+
+# ==================
 # UNFOLD ADMIN CONFIG
 # ==================
 UNFOLD = {
     'SITE_TITLE': 'Pollster Admin',
     'SITE_HEADER': 'Pollster',
-    'SITE_SUBHEADER': 'Management Console',
+    'SITE_SUBHEADER': 'Management Admin Console',
     'SITE_URL': '/',
     'SITE_SYMBOL': 'poll',
     'SHOW_HISTORY': True,
     'SHOW_VIEW_ON_SITE': True,
-    'SHOW_BACK_BUTTON': False,
+    'SHOW_BACK_BUTTON': True,
     'ENVIRONMENT': 'mysite.environment.environment_callback',
     'ENVIRONMENT_TITLE_PREFIX': 'mysite.environment.environment_title_prefix_callback',
     'DASHBOARD_CALLBACK': 'mysite.dashboard.dashboard_callback',

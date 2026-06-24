@@ -18,7 +18,7 @@ PLAN_PRICES = {
 }
 
 
-def _get_user(request):
+def _get_user(request):  # leading underscore = private/internal module helper
     """Resolve request.user inside a sync thread.
 
     request.user is a SimpleLazyObject — the DB lookup only fires when
@@ -31,7 +31,7 @@ def _get_user(request):
     thread, so the returned user is fully resolved and safe to use async.
     """
     user = request.user
-    _ = user.is_authenticated  # force lazy resolution
+    _ = user.is_authenticated  # '_' denotes a throwaway variable; accessing it forces lazy resolution
     return user
 
 

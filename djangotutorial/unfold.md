@@ -40,14 +40,7 @@ code applied to this codebase.
 ### pip
 
 ```powershell
-pip install django-unfold
-```
-
-### uv
-
-```powershell
-uv add django-unfold
-```
+uv pip install django-unfold
 
 ### poetry
 
@@ -101,7 +94,7 @@ UNFOLD = {
     "SITE_HEADER": "Pollster",               # sidebar top text
     "SITE_SUBHEADER": "Management Console",  # under SITE_HEADER
     "SITE_URL": "/",
-    "SITE_SYMBOL": "speed",                  # Google Material icon name
+    "SITE_SYMBOL": "24fps Select",                  # Google Material icon name
 
     # ---- Behavior toggles ----
     "SHOW_HISTORY": True,           # History button on change form

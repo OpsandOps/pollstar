@@ -54,6 +54,6 @@ class UserAdmin(BaseUserAdmin, ModelAdmin):
         ),
         (_("Important dates"), {"fields": ("last_login", "date_joined"), "classes": ["collapse"]}),
     )
-from django.contrib import admin
+
 
 # Register your models here.
